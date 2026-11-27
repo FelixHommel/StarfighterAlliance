@@ -6,6 +6,7 @@
 
 #include <glm/glm.hpp>
 
+#include <memory>
 #include <string>
 #include <variant>
 
@@ -33,7 +34,7 @@ struct SpriteSubmission
 /// \date 11/11/2026
 struct TextSubmission
 {
-    const FontMap* font{ nullptr };
+    std::shared_ptr<const FontMap> font{ nullptr };
     std::string text;
 
     glm::vec4 color{};
