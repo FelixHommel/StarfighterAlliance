@@ -1,5 +1,6 @@
 #include "rendering/Renderer.hpp"
 #include "rendering/RenderCommand.hpp"
+#include "rendering/RenderExecutor.hpp"
 #include "testUtility/mocks/MockSpritePipeline.hpp"
 #include "testUtility/mocks/MockTextPipeline.hpp"
 
@@ -10,9 +11,7 @@
 #include <catch2/trompeloeil.hpp>
 #include <trompeloeil/mock.hpp>
 
-#include <memory>
 #include <stdexcept>
-#include <utility>
 
 namespace sfa::testing
 {
@@ -22,19 +21,19 @@ TEST_CASE("RendererTest", "[unit][rendering]")
     using Catch::Matchers::ContainsSubstring;
     using Catch::Matchers::MessageMatches;
 
-    auto spritePipeline{ std::make_unique<MockSpritePipeline>() };
-    auto* const pSpritePipeline{ spritePipeline.get() };
-    auto textPipeline{ std::make_unique<MockTextPipeline>() };
-    auto* const pTextPipeline{ textPipeline.get() };
+    MockSpritePipeline spritePipeline{};
+    MockTextPipeline textPipeline{};
 
-    Renderer renderer{ std::move(spritePipeline), std::move(textPipeline) };
+    Renderer renderer{
+        RenderExecutor{ spritePipeline, textPipeline }
+    };
 
-    ALLOW_CALL(*pSpritePipeline, beginFrame(trompeloeil::_));
-    ALLOW_CALL(*pSpritePipeline, draw(trompeloeil::_));
-    ALLOW_CALL(*pSpritePipeline, endFrame());
-    ALLOW_CALL(*pTextPipeline, beginFrame(trompeloeil::_));
-    ALLOW_CALL(*pTextPipeline, draw(trompeloeil::_));
-    ALLOW_CALL(*pTextPipeline, endFrame());
+    ALLOW_CALL(spritePipeline, beginFrame(trompeloeil::_));
+    ALLOW_CALL(spritePipeline, draw(trompeloeil::_));
+    ALLOW_CALL(spritePipeline, endFrame());
+    ALLOW_CALL(textPipeline, beginFrame(trompeloeil::_));
+    ALLOW_CALL(textPipeline, draw(trompeloeil::_));
+    ALLOW_CALL(textPipeline, endFrame());
 
     SECTION("Cannot begin two frames")
     {
@@ -60,8 +59,8 @@ TEST_CASE("RendererTest", "[unit][rendering]")
 
     SECTION("Renderer beginFrame calls beginFrame of the pipelines")
     {
-        REQUIRE_CALL(*pSpritePipeline, beginFrame(trompeloeil::_)).TIMES(1);
-        REQUIRE_CALL(*pTextPipeline, beginFrame(trompeloeil::_)).TIMES(1);
+        REQUIRE_CALL(spritePipeline, beginFrame(trompeloeil::_)).TIMES(1);
+        REQUIRE_CALL(textPipeline, beginFrame(trompeloeil::_)).TIMES(1);
 
         renderer.beginFrame({});
     }
@@ -70,8 +69,8 @@ TEST_CASE("RendererTest", "[unit][rendering]")
     {
         renderer.beginFrame({});
 
-        REQUIRE_CALL(*pSpritePipeline, endFrame()).TIMES(1);
-        REQUIRE_CALL(*pTextPipeline, endFrame()).TIMES(1);
+        REQUIRE_CALL(spritePipeline, endFrame()).TIMES(1);
+        REQUIRE_CALL(textPipeline, endFrame()).TIMES(1);
 
         renderer.endFrame();
     }

@@ -1,4 +1,5 @@
 #include "screens/ScreenStack.hpp"
+#include "rendering/RenderExecutor.hpp"
 #include "rendering/Renderer.hpp"
 #include "screens/ScreenCommand.hpp"
 #include "testUtility//mocks/MockScreen.hpp"
@@ -180,7 +181,12 @@ TEST_CASE("ScreenStackTest", "[unit][screens]")
         m_stack.update(TEST_DT, controller);
     }
 
-    Renderer renderer(std::make_unique<MockSpritePipeline>(), std::make_unique<MockTextPipeline>());
+    MockSpritePipeline spritePipeline{};
+    MockTextPipeline textPipeline{};
+
+    Renderer renderer{
+        RenderExecutor{ spritePipeline, textPipeline }
+    };
 
     /// \brief Test that the \ref ScreenStack renders one singular screen correctly
     ///

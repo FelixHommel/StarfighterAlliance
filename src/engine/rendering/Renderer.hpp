@@ -5,12 +5,8 @@
 #include "rendering/RenderCommand.hpp"
 #include "rendering/RenderExecutor.hpp"
 #include "rendering/RenderQueue.hpp"
-#include "rendering/pipelines/ISpritePipeline.hpp"
-#include "rendering/pipelines/ITextPipeline.hpp"
 
 #include <glm/glm.hpp>
-
-#include <memory>
 
 namespace sfa
 {
@@ -24,9 +20,8 @@ class Renderer final : public IRenderSubmitter
 public:
     /// \brief Create a new \ref Renderer by providing it the pipelines it is going to use.
     ///
-    /// \param spritePipeline An implementation of \ref ISpritePipeline
-    /// \param textPipeline An implementation of \ref ITextPipeline
-    Renderer(std::unique_ptr<ISpritePipeline> spritePipeline, std::unique_ptr<ITextPipeline> textPipeline);
+    /// \param executor Executor that knows the pipelines for every \ref RenderCommand alternative
+    explicit Renderer(RenderExecutor executor);
     ~Renderer() override = default;
 
     Renderer(const Renderer&) = delete;
@@ -53,9 +48,6 @@ public:
     void submit(RenderCommand command) override;
 
 private:
-    std::unique_ptr<ISpritePipeline> m_spritePipeline;
-    std::unique_ptr<ITextPipeline> m_textPipeline;
-
     RenderQueue m_queue;
     RenderExecutor m_executor;
 
