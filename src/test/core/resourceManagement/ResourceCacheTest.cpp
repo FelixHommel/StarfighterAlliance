@@ -1,4 +1,4 @@
-#include "core/resourceManagement/ResourceCache.hpp"
+#include "resourceManagement/ResourceCache.hpp"
 #include "utility/exceptions/ResourceUnavailableException.hpp"
 
 #include <catch2/catch_test_macros.hpp>

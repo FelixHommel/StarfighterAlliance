@@ -1,13 +1,13 @@
-#ifndef SFA_SRC_ENGINE_CORE_RESOURCE_MANAGEMENT_RESOURCE_CONTEXT_HPP
-#define SFA_SRC_ENGINE_CORE_RESOURCE_MANAGEMENT_RESOURCE_CONTEXT_HPP
+#ifndef SFA_SRC_ENGINE_RESOURCE_MANAGEMENT_RESOURCE_CONTEXT_HPP
+#define SFA_SRC_ENGINE_RESOURCE_MANAGEMENT_RESOURCE_CONTEXT_HPP
 
 #include "concurrency/BlockingQueue.hpp"
 #include "concurrency/ThreadPool.hpp"
 #include "core/Shader.hpp"
 #include "core/Texture.hpp"
-#include "core/resourceManagement/IResourceLoader.hpp"
-#include "core/resourceManagement/IntermediateResourceData.hpp"
-#include "core/resourceManagement/ResourceCache.hpp"
+#include "resourceManagement/IntermediateResourceData.hpp"
+#include "resourceManagement/ResourceCache.hpp"
+#include "resourceManagement/interfaces/IResourceLoader.hpp"
 
 #include <algorithm>
 #include <atomic>
@@ -138,5 +138,5 @@ private:
 
 } // namespace sfa
 
-#endif // !SFA_SRC_ENGINE_CORE_RESOURCE_MANAGEMENT_RESOURCE_CONTEXT_HPP
+#endif // !SFA_SRC_ENGINE_RESOURCE_MANAGEMENT_RESOURCE_CONTEXT_HPP
 

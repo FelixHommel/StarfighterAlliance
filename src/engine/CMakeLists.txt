@@ -8,14 +8,14 @@ add_library(
     ./core/ParticleGenerator.cpp
     ./core/Shader.cpp
     ./core/Texture.cpp
-    ./core/resourceManagement/ResourceContext.cpp
-    ./core/resourceManagement/ResourceLoader.cpp
     ./external/stb_image_impl.cpp
     ./physics/Intersections.cpp
     ./rendering/Renderer.cpp
     ./rendering/RenderQueue.cpp
     ./rendering/pipelines/BasicSpritePipeline.cpp
     ./rendering/pipelines/BasicTextPipeline.cpp
+    ./resourceManagement/ResourceContext.cpp
+    ./resourceManagement/ResourceLoader.cpp
     ./screens/MenuScreen.cpp
     ./screens/ScreenStack.cpp
     ./screens/SelectionScreen.cpp
@@ -42,12 +42,6 @@ target_sources(
                 ./core/Texture.hpp
                 ./core/TextureView.hpp
                 ./core/Utility.hpp
-                ./core/resourceManagement/IntermediateResourceData.hpp
-                ./core/resourceManagement/IResourceLoader.hpp
-                ./core/resourceManagement/ResourceCache.hpp
-                ./core/resourceManagement/ResourceContext.hpp
-                ./core/resourceManagement/ResourceError.hpp
-                ./core/resourceManagement/ResourceLoader.hpp
                 ./entities/components/Transform.hpp
                 ./entities/interfaces/ICollidable.hpp
                 ./entities/interfaces/IRenderable.hpp
@@ -66,6 +60,12 @@ target_sources(
                 ./rendering/pipelines/ITextPipeline.hpp
                 ./rendering/pipelines/BasicSpritePipeline.hpp
                 ./rendering/pipelines/BasicTextPipeline.hpp
+                ./resourceManagement/IntermediateResourceData.hpp
+                ./resourceManagement/ResourceCache.hpp
+                ./resourceManagement/ResourceContext.hpp
+                ./resourceManagement/ResourceError.hpp
+                ./resourceManagement/ResourceLoader.hpp
+                ./resourceManagement/interfaces/IResourceLoader.hpp
                 ./screens/GameSession.hpp
                 ./screens/IScreen.hpp
                 ./screens/IScreenContext.hpp

@@ -1,9 +1,9 @@
-#ifndef SFA_SRC_ENGINE_CORE_RESOURCE_MANAGEMENT_RESOURCE_LOADER_HPP
-#define SFA_SRC_ENGINE_CORE_RESOURCE_MANAGEMENT_RESOURCE_LOADER_HPP
+#ifndef SFA_SRC_ENGINE_RESOURCE_MANAGEMENT_RESOURCE_LOADER_HPP
+#define SFA_SRC_ENGINE_RESOURCE_MANAGEMENT_RESOURCE_LOADER_HPP
 
-#include "core/resourceManagement/IResourceLoader.hpp"
-#include "core/resourceManagement/IntermediateResourceData.hpp"
-#include "core/resourceManagement/ResourceError.hpp"
+#include "resourceManagement/IntermediateResourceData.hpp"
+#include "resourceManagement/ResourceError.hpp"
+#include "resourceManagement/interfaces/IResourceLoader.hpp"
 
 #include <expected>
 #include <filesystem>
@@ -33,5 +33,5 @@ private:
 
 } // namespace sfa
 
-#endif // ! SFA_SRC_ENGINE_CORE_RESOURCE_MANAGEMENT_RESOURCE_LOADER_HPP
+#endif // ! SFA_SRC_ENGINE_RESOURCE_MANAGEMENT_RESOURCE_LOADER_HPP
 

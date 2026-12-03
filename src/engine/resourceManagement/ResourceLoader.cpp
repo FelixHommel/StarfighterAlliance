@@ -1,7 +1,7 @@
 #include "ResourceLoader.hpp"
 
-#include "core/resourceManagement/IntermediateResourceData.hpp"
-#include "core/resourceManagement/ResourceError.hpp"
+#include "resourceManagement/IntermediateResourceData.hpp"
+#include "resourceManagement/ResourceError.hpp"
 
 #include <fmt/format.h>
 #include <stb_image.h>

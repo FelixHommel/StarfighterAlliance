@@ -1,5 +1,5 @@
-#include "core/resourceManagement/ResourceContext.hpp"
-#include "core/resourceManagement/IntermediateResourceData.hpp"
+#include "resourceManagement/ResourceContext.hpp"
+#include "resourceManagement/IntermediateResourceData.hpp"
 #include "testUtility/OpenGLTestContext.hpp"
 #include "testUtility/ResourceGenerator.hpp"
 #include "testUtility/mocks/MockResourceLoader.hpp"

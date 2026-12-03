@@ -1,7 +1,7 @@
 #ifndef SFA_SRC_TEST_TEST_UTILITY_MOCKS_MOCK_RESOURCE_LOADER_HPP
 #define SFA_SRC_TEST_TEST_UTILITY_MOCKS_MOCK_RESOURCE_LOADER_HPP
 
-#include "core/resourceManagement/IResourceLoader.hpp"
+#include "resourceManagement/interfaces/IResourceLoader.hpp"
 
 #include <trompeloeil/mock.hpp>
 

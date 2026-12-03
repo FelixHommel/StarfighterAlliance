@@ -2,9 +2,9 @@
 
 #include "core/Shader.hpp"
 #include "core/Texture.hpp"
-#include "core/resourceManagement/IResourceLoader.hpp"
-#include "core/resourceManagement/IntermediateResourceData.hpp"
-#include "core/resourceManagement/ResourceLoader.hpp"
+#include "resourceManagement/IntermediateResourceData.hpp"
+#include "resourceManagement/ResourceLoader.hpp"
+#include "resourceManagement/interfaces/IResourceLoader.hpp"
 
 #include <spdlog/spdlog.h>
 
