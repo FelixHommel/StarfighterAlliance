@@ -20,6 +20,9 @@ add_executable(
     ./rendering/RenderExecutorTest.cpp
     ./rendering/RenderQueueTest.cpp
     ./screens/ScreenStackTest.cpp
+    ./utility/concepts/ParameterPackContainsTest.cpp
+    ./utility/concepts/ParameterPackUniqueTypesTest.cpp
+    ./utility/concepts/VariantAlternativeTest.cpp
     ./utility/exceptions/ExceptionTest.cpp
     ./utility/exceptions/ResourceUnavailableExceptionTest.cpp
     ./utility/exceptions/WindowCreationExceptionTest.cpp
