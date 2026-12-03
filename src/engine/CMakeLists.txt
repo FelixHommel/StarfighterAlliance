@@ -75,6 +75,8 @@ target_sources(
                 ./utility/GLFWWindow.hpp
                 ./utility/IWindow.hpp
                 ./utility/PreCondition.hpp
+                ./utility/concepts/ParameterPackContains.hpp
+                ./utility/concepts/ParameterPackUniqueTypes.hpp
                 ./utility/concepts/VariantAlternative.hpp
                 ./utility/exceptions/Exception.hpp
                 ./utility/exceptions/ResourceUnavailableException.hpp
