@@ -38,6 +38,7 @@ target_sources(
                 ./core/FontMap.hpp
                 ./core/ParticleGenerator.hpp
                 ./core/Shader.hpp
+                ./core/ServiceView.hpp
                 ./core/Texture.hpp
                 ./core/TextureView.hpp
                 ./core/Utility.hpp
