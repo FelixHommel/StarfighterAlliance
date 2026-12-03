@@ -8,6 +8,7 @@ add_executable(
     ./concurrency/BlockingQueueTest.cpp
     ./concurrency/ThreadPoolTest.cpp
     ./core/ShaderTest.cpp
+    ./core/ServiceViewTest.cpp
     ./core/TextureTest.cpp
     ./core/resourceManagement/ResourceCacheTest.cpp
     ./core/resourceManagement/ResourceContextTest.cpp
