@@ -66,7 +66,9 @@ target_sources(
                 ./resourceManagement/ResourceError.hpp
                 ./resourceManagement/ResourceLoader.hpp
                 ./resourceManagement/ResourceRequest.hpp
+                ./resourceManagement/interfaces/IBlockingResourceRequester.hpp
                 ./resourceManagement/interfaces/IResourceLoader.hpp
+                ./resourceManagement/interfaces/IResourceRequester.hpp
                 ./screens/GameSession.hpp
                 ./screens/IScreen.hpp
                 ./screens/IScreenContext.hpp
