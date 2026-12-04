@@ -4,6 +4,7 @@
 #include "config/SpaceshipType.hpp"
 #include "rendering/RenderContext.hpp"
 #include "resourceManagement/ResourceContext.hpp"
+#include "resourceManagement/ResourceRequest.hpp"
 #include "screens/GameSession.hpp"
 #include "screens/IScreenContext.hpp"
 #include "screens/SelectionScreen.hpp"
