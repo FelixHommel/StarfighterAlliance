@@ -1,5 +1,4 @@
 #include "screens/ScreenStack.hpp"
-#include "rendering/RenderExecutor.hpp"
 #include "rendering/Renderer.hpp"
 #include "screens/ScreenCommand.hpp"
 #include "testUtility//mocks/MockScreen.hpp"

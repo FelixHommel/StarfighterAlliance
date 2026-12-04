@@ -1,7 +1,7 @@
 #include "Renderer.hpp"
 
+#include "rendering/GenericRenderExecutor.hpp"
 #include "rendering/RenderCommand.hpp"
-#include "rendering/RenderExecutor.hpp"
 #include "utility/PreCondition.hpp"
 
 #include <glm/glm.hpp>

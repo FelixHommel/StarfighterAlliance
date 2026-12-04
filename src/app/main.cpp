@@ -1,5 +1,5 @@
 #include "core/Shader.hpp"
-#include "rendering/RenderExecutor.hpp"
+#include "rendering/GenericRenderExecutor.hpp"
 #include "rendering/Renderer.hpp"
 #include "rendering/pipelines/BasicSpritePipeline.hpp"
 #include "rendering/pipelines/BasicTextPipeline.hpp"

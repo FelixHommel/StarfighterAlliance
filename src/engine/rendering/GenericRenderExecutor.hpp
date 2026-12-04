@@ -1,7 +1,6 @@
-#ifndef SFA_SRC_ENGINE_RENDERING_RENDER_EXECUTOR_HPP
-#define SFA_SRC_ENGINE_RENDERING_RENDER_EXECUTOR_HPP
+#ifndef SFA_SRC_ENGINE_RENDERING_GENERIC_RENDER_EXECUTOR_HPP
+#define SFA_SRC_ENGINE_RENDERING_GENERIC_RENDER_EXECUTOR_HPP
 
-#include "rendering/RenderCommand.hpp"
 #include "rendering/pipelines/IRenderPipeline.hpp"
 
 #include <glm/glm.hpp>
@@ -80,5 +79,5 @@ using RenderExecutor = GenericRenderExecutor<RenderCommand>;
 
 } // namespace sfa
 
-#endif // !SFA_SRC_ENGINE_RENDERING_RENDER_EXECUTOR_HPP
+#endif // !SFA_SRC_ENGINE_RENDERING_GENERIC_RENDER_EXECUTOR_HPP
 
