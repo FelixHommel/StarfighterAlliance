@@ -1,4 +1,4 @@
-#include "rendering/RenderExecutor.hpp"
+#include "rendering/GenericRenderExecutor.hpp"
 #include "rendering/RenderCommand.hpp"
 #include "testUtility/mocks/MockSpritePipeline.hpp"
 #include "testUtility/mocks/MockTextPipeline.hpp"

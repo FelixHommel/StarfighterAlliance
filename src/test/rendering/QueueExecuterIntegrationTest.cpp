@@ -1,5 +1,5 @@
+#include "rendering/GenericRenderExecutor.hpp"
 #include "rendering/RenderCommand.hpp"
-#include "rendering/RenderExecutor.hpp"
 #include "rendering/RenderQueue.hpp"
 #include "testUtility/mocks/MockSpritePipeline.hpp"
 #include "testUtility/mocks/MockTextPipeline.hpp"

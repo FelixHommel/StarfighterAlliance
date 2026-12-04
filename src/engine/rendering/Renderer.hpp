@@ -1,9 +1,9 @@
 #ifndef SFA_SRC_ENGINE_RENDERING_RENDERER_HPP
 #define SFA_SRC_ENGINE_RENDERING_RENDERER_HPP
 
+#include "rendering/GenericRenderExecutor.hpp"
 #include "rendering/IRenderSubmitter.hpp"
 #include "rendering/RenderCommand.hpp"
-#include "rendering/RenderExecutor.hpp"
 #include "rendering/RenderQueue.hpp"
 
 #include <glm/glm.hpp>
