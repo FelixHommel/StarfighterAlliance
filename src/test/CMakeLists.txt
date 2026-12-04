@@ -8,6 +8,7 @@ add_executable(
     ./concurrency/BlockingQueueTest.cpp
     ./concurrency/ThreadPoolTest.cpp
     ./core/ShaderTest.cpp
+    ./core/ServiceViewTest.cpp
     ./core/TextureTest.cpp
     ./core/resourceManagement/ResourceCacheTest.cpp
     ./core/resourceManagement/ResourceContextTest.cpp
@@ -16,9 +17,13 @@ add_executable(
     ./testUtility/stb_image_write_impl.cpp
     ./testUtility/TemporaryDirectory.cpp
     ./rendering/QueueExecuterIntegrationTest.cpp
+    ./rendering/RendererTest.cpp
     ./rendering/RenderExecutorTest.cpp
     ./rendering/RenderQueueTest.cpp
     ./screens/ScreenStackTest.cpp
+    ./utility/concepts/ParameterPackContainsTest.cpp
+    ./utility/concepts/ParameterPackUniqueTypesTest.cpp
+    ./utility/concepts/VariantAlternativeTest.cpp
     ./utility/exceptions/ExceptionTest.cpp
     ./utility/exceptions/ResourceUnavailableExceptionTest.cpp
     ./utility/exceptions/WindowCreationExceptionTest.cpp
@@ -31,6 +36,7 @@ target_sources(
     PRIVATE
         FILE_SET HEADERS
             FILES
+                ./testUtility/CompilerWarnings.hpp
                 ./testUtility/OpenGLTestContext.hpp
                 ./testUtility/RandomNumberGenerator.hpp
                 ./testUtility/ResourceGenerator.hpp

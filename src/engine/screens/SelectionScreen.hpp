@@ -2,8 +2,8 @@
 #define SFA_SRC_ENGINE_SCREENS_SELECTION_SCREEN_HPP
 
 #include "config/SpaceshipType.hpp"
-#include "core/RenderContext.hpp"
-#include "core/resourceManagement/ResourceContext.hpp"
+#include "rendering/RenderContext.hpp"
+#include "resourceManagement/ResourceContext.hpp"
 #include "screens/GameSession.hpp"
 #include "screens/IScreen.hpp"
 #include "screens/IScreenContext.hpp"
@@ -67,7 +67,7 @@ private:
     OnEnterFunction m_onEnterFunction{ []() {} };
     OnExitFunction m_onExitFunction{ [] {} };
 
-    std::array<std::unique_ptr<SpaceshipData>, std::to_underlying(SpaceshipType::SPACESHIP_TPYE_MAX)> m_spaceships;
+    std::array<std::unique_ptr<SpaceshipData>, std::to_underlying(SpaceshipType::SPACESHIP_TYPE_MAX)> m_spaceships;
     SpaceshipType m_currentSelection{ SpaceshipType::XWing };
 
     void loadSpaceshipData(ResourceContext& resources);

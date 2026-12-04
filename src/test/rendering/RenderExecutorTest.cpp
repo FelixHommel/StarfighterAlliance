@@ -17,10 +17,23 @@ TEST_CASE("RenderExecutorTest", "[unit][rendering]")
     MockSpritePipeline spritePipeline{};
     MockTextPipeline textPipeline{};
 
-    ALLOW_CALL(spritePipeline, endFrame());
-    ALLOW_CALL(textPipeline, endFrame());
-
     RenderExecutor executor{ spritePipeline, textPipeline };
+
+    SECTION("beginFrame(...) starts the frame in the pipelines")
+    {
+        REQUIRE_CALL(spritePipeline, beginFrame(trompeloeil::_)).TIMES(1);
+        REQUIRE_CALL(textPipeline, beginFrame(trompeloeil::_)).TIMES(1);
+
+        executor.beginFrame({});
+    }
+
+    SECTION("endFrame() starts the frame in the pipelines")
+    {
+        REQUIRE_CALL(spritePipeline, endFrame()).TIMES(1);
+        REQUIRE_CALL(textPipeline, endFrame()).TIMES(1);
+
+        executor.endFrame();
+    }
 
     SECTION("submission of sprite renderable calls draw in the ISpritePipeline implementation")
     {

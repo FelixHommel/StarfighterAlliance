@@ -1,9 +1,10 @@
-#ifndef SFA_SRC_ENGINE_CORE_RESOURCE_MANAGEMENT_I_RESOURCE_LOADER_HPP
-#define SFA_SRC_ENGINE_CORE_RESOURCE_MANAGEMENT_I_RESOURCE_LOADER_HPP
+#ifndef SFA_SRC_ENGINE_RESOURCE_MANAGEMENT_INTERFACES_I_RESOURCE_LOADER_HPP
+#define SFA_SRC_ENGINE_RESOURCE_MANAGEMENT_INTERFACES_I_RESOURCE_LOADER_HPP
 
-#include "core/resourceManagement/IntermediateResourceData.hpp"
+#include "resourceManagement/IntermediateResourceData.hpp"
 
 #include <filesystem>
+#include <optional>
 
 namespace sfa
 {
@@ -39,7 +40,7 @@ public:
     virtual LoadResult loadShader(
         const std::filesystem::path& vert,
         const std::filesystem::path& frag,
-        const std::filesystem::path& geom = std::filesystem::path("")
+        const std::optional<std::filesystem::path>& geom = std::nullopt
     ) = 0;
     /// \brief Load a texture from the disk.
     ///
@@ -53,5 +54,5 @@ public:
 
 } // namespace sfa
 
-#endif // !SFA_SRC_ENGINE_CORE_RESOURCE_MANAGEMENT_I_RESOURCE_LOADER_HPP
+#endif // !SFA_SRC_ENGINE_RESOURCE_MANAGEMENT_INTERFACES_I_RESOURCE_LOADER_HPP
 

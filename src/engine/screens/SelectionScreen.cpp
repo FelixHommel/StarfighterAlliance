@@ -2,8 +2,8 @@
 
 #include "config/SpaceshipColor.hpp"
 #include "config/SpaceshipType.hpp"
-#include "core/RenderContext.hpp"
-#include "core/resourceManagement/ResourceContext.hpp"
+#include "rendering/RenderContext.hpp"
+#include "resourceManagement/ResourceContext.hpp"
 #include "screens/GameSession.hpp"
 #include "screens/IScreenContext.hpp"
 #include "screens/SelectionScreen.hpp"
@@ -72,7 +72,7 @@ void SelectionScreen::render(const RenderContext& context) {}
 /// \param resources the \ref ResourceContext needed to load the preview images
 void SelectionScreen::loadSpaceshipData(ResourceContext& resources)
 {
-    for(std::underlying_type_t<SpaceshipType> i{ 0 }; i < std::to_underlying(SpaceshipType::SPACESHIP_TPYE_MAX); ++i)
+    for(std::underlying_type_t<SpaceshipType> i{ 0 }; i < std::to_underlying(SpaceshipType::SPACESHIP_TYPE_MAX); ++i)
     {
         const auto spaceshipType{ static_cast<SpaceshipType>(i) };
         const auto spaceshipColor{ m_session.spaceshipConfig.color.get() };
@@ -82,7 +82,7 @@ void SelectionScreen::loadSpaceshipData(ResourceContext& resources)
             continue;
 
         resources.requestResourceBlocking(
-            ResourceContext::TextureLoadRequest{
+            TextureLoadRequest{
                 .name = spaceshipName,
                 .filepath = ::getSpaceshipTexturePath(spaceshipType, spaceshipColor),
             }

@@ -1,4 +1,5 @@
 #include "core/Shader.hpp"
+#include "rendering/RenderExecutor.hpp"
 #include "rendering/Renderer.hpp"
 #include "rendering/pipelines/BasicSpritePipeline.hpp"
 #include "rendering/pipelines/BasicTextPipeline.hpp"
@@ -19,7 +20,6 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
-#include <utility>
 
 namespace
 {
@@ -65,8 +65,11 @@ int main()
 
     auto spriteRenderer{ std::make_unique<BasicSpritePipeline>(spriteShader) };
     auto textRenderer{ std::make_unique<BasicTextPipeline>(textShader) };
-    textRenderer->load(SFA_ROOT "resources/fonts/prstart.ttf", 18);
-    Renderer renderer(std::move(spriteRenderer), std::move(textRenderer));
+    // TODO: Create a FontMap object instead
+    // textRenderer->load(SFA_ROOT "resources/fonts/prstart.ttf", 18);
+    Renderer renderer{
+        RenderExecutor{ *spriteRenderer, *textRenderer }
+    };
 
     ScreenStack screens{};
     GameSession session{};

@@ -1,10 +1,12 @@
 #ifndef SFA_SRC_ENGINE_RENDERING_RENDER_COMMAND_HPP
 #define SFA_SRC_ENGINE_RENDERING_RENDER_COMMAND_HPP
 
-#include "entities/components/Sprite.hpp"
+#include "core/FontMap.hpp"
+#include "rendering/SpriteAppearance.hpp"
 
 #include <glm/glm.hpp>
 
+#include <memory>
 #include <string>
 #include <variant>
 
@@ -17,14 +19,10 @@ namespace sfa
 /// \date 11/11/2026
 struct SpriteSubmission
 {
-    // GL resources
     SpriteAppearance appearance;
 
-    // Sprite component
-    glm::vec2 size{};
     unsigned int renderLayer{};
 
-    // Translation component
     glm::vec2 position{};
     glm::vec2 scale{};
     float rotation{};
@@ -36,7 +34,7 @@ struct SpriteSubmission
 /// \date 11/11/2026
 struct TextSubmission
 {
-    // TODO: Reference to font
+    std::shared_ptr<const FontMap> font{ nullptr };
     std::string text;
 
     glm::vec4 color{};

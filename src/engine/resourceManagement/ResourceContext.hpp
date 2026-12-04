@@ -1,24 +1,23 @@
-#ifndef SFA_SRC_ENGINE_CORE_RESOURCE_MANAGEMENT_RESOURCE_CONTEXT_HPP
-#define SFA_SRC_ENGINE_CORE_RESOURCE_MANAGEMENT_RESOURCE_CONTEXT_HPP
+#ifndef SFA_SRC_ENGINE_RESOURCE_MANAGEMENT_RESOURCE_CONTEXT_HPP
+#define SFA_SRC_ENGINE_RESOURCE_MANAGEMENT_RESOURCE_CONTEXT_HPP
 
 #include "concurrency/BlockingQueue.hpp"
 #include "concurrency/ThreadPool.hpp"
 #include "core/Shader.hpp"
 #include "core/Texture.hpp"
-#include "core/resourceManagement/IResourceLoader.hpp"
-#include "core/resourceManagement/IntermediateResourceData.hpp"
-#include "core/resourceManagement/ResourceCache.hpp"
+#include "resourceManagement/IntermediateResourceData.hpp"
+#include "resourceManagement/ResourceCache.hpp"
+#include "resourceManagement/ResourceRequest.hpp"
+#include "resourceManagement/interfaces/IResourceLoader.hpp"
 
 #include <algorithm>
 #include <atomic>
 #include <condition_variable>
 #include <cstddef>
-#include <filesystem>
 #include <memory>
 #include <mutex>
 #include <string>
 #include <thread>
-#include <variant>
 
 namespace sfa
 {
@@ -30,30 +29,6 @@ namespace sfa
 class ResourceContext
 {
 public:
-    /// \brief Containing information needed to load and upload a shader program.
-    ///
-    /// \author Felix Hommel
-    /// \date 2/15/2026
-    struct ShaderLoadRequest
-    {
-        std::string name;
-        std::filesystem::path vert;
-        std::filesystem::path frag;
-        std::filesystem::path geom;
-    };
-
-    /// \brief Containing information needed to load and upload a texture.
-    ///
-    /// \author Felix Hommel
-    /// \date 2/15/2026
-    struct TextureLoadRequest
-    {
-        std::string name;
-        std::filesystem::path filepath;
-    };
-
-    using ResourceRequest = std::variant<ShaderLoadRequest, TextureLoadRequest>;
-
     /// \brief Create a new \ref ResourceContext with a default \ref ResourceLoader for a loader.
     ///
     /// \param loader (optional) custom resource loader implementing \ref IResourceLoader
@@ -137,5 +112,5 @@ private:
 
 } // namespace sfa
 
-#endif // !SFA_SRC_ENGINE_CORE_RESOURCE_MANAGEMENT_RESOURCE_CONTEXT_HPP
+#endif // !SFA_SRC_ENGINE_RESOURCE_MANAGEMENT_RESOURCE_CONTEXT_HPP
 

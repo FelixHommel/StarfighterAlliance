@@ -11,7 +11,6 @@
 #include <array>
 #include <cstddef>
 #include <memory>
-#include <type_traits>
 #include <utility>
 #include <variant>
 
@@ -40,10 +39,9 @@ namespace sfa
 BasicSpritePipeline::BasicSpritePipeline(std::shared_ptr<Shader> shader) : m_shader{ std::move(shader) }
 {
     glGenVertexArrays(1, &m_quadVAO);
-    GLuint vbo{};
-    glGenBuffers(1, &vbo);
+    glGenBuffers(1, &m_vbo);
 
-    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBindBuffer(GL_ARRAY_BUFFER, m_vbo);
     glBufferData(GL_ARRAY_BUFFER, ::VERTICES.size() * sizeof(float), ::VERTICES.data(), GL_STATIC_DRAW);
 
     glBindVertexArray(m_quadVAO);
@@ -51,8 +49,6 @@ BasicSpritePipeline::BasicSpritePipeline(std::shared_ptr<Shader> shader) : m_sha
         0, ::SPRITE_VERTEX_ATTRIBUTES, GL_FLOAT, GL_FALSE, ::SPRITE_VERTEX_ATTRIBUTES * sizeof(float), nullptr
     );
     glEnableVertexAttribArray(0);
-
-    glDeleteBuffers(1, &vbo);
 
     glGenTextures(1, &m_fallbackTexture);
     glBindTexture(GL_TEXTURE_2D, m_fallbackTexture);
@@ -65,18 +61,19 @@ BasicSpritePipeline::BasicSpritePipeline(std::shared_ptr<Shader> shader) : m_sha
 
 BasicSpritePipeline::~BasicSpritePipeline()
 {
+    glDeleteBuffers(1, &m_vbo);
     glDeleteVertexArrays(1, &m_quadVAO);
 
     if(m_fallbackTexture != 0)
         glDeleteTextures(1, &m_fallbackTexture);
 }
 
-void BasicSpritePipeline::beginFrame(const glm::mat4& projection) const
+void BasicSpritePipeline::beginFrame(const glm::mat4& projection)
 {
     m_shader->setUniform("projection", projection, true);
 }
 
-void BasicSpritePipeline::draw(const SpriteSubmission& submission) const
+void BasicSpritePipeline::draw(const SpriteSubmission& submission)
 {
     // TODO: Let the sprite calculate its model matrix
 
@@ -107,28 +104,24 @@ void BasicSpritePipeline::draw(const SpriteSubmission& submission) const
     glDrawArrays(GL_TRIANGLES, 0, ::SPRITE_VERTICES);
 }
 
-void BasicSpritePipeline::bindAppearance(const SpriteSubmission& submission) const
+void BasicSpritePipeline::bindAppearance(const SpriteSubmission& submission)
 {
-    static constexpr auto COLOR_WHITE{ glm::vec3(255.f) };
-
     glActiveTexture(GL_TEXTURE0);
-    std::visit(
-        [this](const auto& appearance) {
-            using T = std::decay_t<decltype(appearance)>;
+    std::visit([this](const auto& appearance) { applyAppearanceImpl(appearance); }, submission.appearance);
+}
 
-            if constexpr(std::is_same_v<T, TextureView>)
-            {
-                m_shader->setUniform("spriteColor", COLOR_WHITE);
-                glBindTexture(appearance.target, appearance.id);
-            }
-            else if constexpr(std::is_same_v<T, glm::vec3>)
-            {
-                m_shader->setUniform("spriteColor", appearance);
-                glBindTexture(GL_TEXTURE_2D, m_fallbackTexture);
-            }
-        },
-        submission.appearance
-    );
+void BasicSpritePipeline::applyAppearanceImpl(const glm::vec3& appearance)
+{
+    m_shader->setUniform("spriteColor", appearance);
+    glBindTexture(GL_TEXTURE_2D, m_fallbackTexture);
+}
+
+void BasicSpritePipeline::applyAppearanceImpl(TextureView appearance)
+{
+    static constexpr auto COLOR_WHITE{ glm::vec3(1.f) };
+
+    m_shader->setUniform("spriteColor", COLOR_WHITE);
+    glBindTexture(appearance.target, appearance.id);
 }
 
 } // namespace sfa

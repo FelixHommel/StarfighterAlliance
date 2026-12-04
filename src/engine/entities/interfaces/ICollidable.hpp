@@ -16,8 +16,8 @@ public:
     ICollidable() = default;
     virtual ~ICollidable() = default;
 
-    ICollidable(const ICollidable&) = default;
-    ICollidable& operator=(const ICollidable&) = default;
+    ICollidable(const ICollidable&) = delete;
+    ICollidable& operator=(const ICollidable&) = delete;
     ICollidable(ICollidable&&) = default;
     ICollidable& operator=(ICollidable&&) = default;
 
@@ -27,7 +27,7 @@ public:
     /// \brief Check if the entity collides another entity.
     ///
     /// \param other the \ref ICollidable.
-    virtual void onCollision(const ICollidable& other) const = 0;
+    virtual void onCollision(const ICollidable& other) = 0;
 };
 
 } // namespace sfa

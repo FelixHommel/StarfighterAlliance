@@ -1,4 +1,4 @@
-#include "core/resourceManagement/ResourceLoader.hpp"
+#include "resourceManagement/ResourceLoader.hpp"
 
 #include "testUtility/ResourceGenerator.hpp"
 

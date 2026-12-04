@@ -1,5 +1,6 @@
-#include "core/resourceManagement/ResourceContext.hpp"
-#include "core/resourceManagement/IntermediateResourceData.hpp"
+#include "resourceManagement/ResourceContext.hpp"
+#include "resourceManagement/IntermediateResourceData.hpp"
+#include "resourceManagement/ResourceRequest.hpp"
 #include "testUtility/OpenGLTestContext.hpp"
 #include "testUtility/ResourceGenerator.hpp"
 #include "testUtility/mocks/MockResourceLoader.hpp"
@@ -13,6 +14,7 @@
 #include <cstddef>
 #include <filesystem>
 #include <memory>
+#include <optional>
 #include <thread>
 #include <utility>
 
@@ -66,8 +68,7 @@ TEST_CASE("ResourceContextMockTest", "[unit][core][opengl][concurrency]")
             .TIMES(1);
 
         context.requestResource(
-            ResourceContext::ShaderLoadRequest{
-                .name = ::SHADER_NAME, .vert = MOCK_FS_PATH, .frag = MOCK_FS_PATH, .geom = MOCK_FS_PATH }
+            ShaderLoadRequest{ .name = ::SHADER_NAME, .vert = MOCK_FS_PATH, .frag = MOCK_FS_PATH, .geom = MOCK_FS_PATH }
         );
         std::this_thread::sleep_for(::UPLOAD_DELAY);
 
@@ -86,8 +87,7 @@ TEST_CASE("ResourceContextMockTest", "[unit][core][opengl][concurrency]")
             .TIMES(1);
 
         context.requestResourceBlocking(
-            ResourceContext::ShaderLoadRequest{
-                .name = ::SHADER_NAME, .vert = MOCK_FS_PATH, .frag = MOCK_FS_PATH, .geom = MOCK_FS_PATH }
+            ShaderLoadRequest{ .name = ::SHADER_NAME, .vert = MOCK_FS_PATH, .frag = MOCK_FS_PATH, .geom = MOCK_FS_PATH }
         );
 
         CHECK(context.totalResources() == 1);
@@ -102,9 +102,7 @@ TEST_CASE("ResourceContextMockTest", "[unit][core][opengl][concurrency]")
     {
         REQUIRE_CALL(*pMockLoader, loadTexture(MOCK_FS_PATH)).RETURN(LoadResult{ EXPECTED_TEXTURE_DATA }).TIMES(1);
 
-        context.requestResource(
-            ResourceContext::TextureLoadRequest{ .name = ::TEXTURE_NAME, .filepath = MOCK_FS_PATH }
-        );
+        context.requestResource(TextureLoadRequest{ .name = ::TEXTURE_NAME, .filepath = MOCK_FS_PATH });
         std::this_thread::sleep_for(::UPLOAD_DELAY);
 
         CHECK(context.hasPendingUploads());
@@ -119,9 +117,7 @@ TEST_CASE("ResourceContextMockTest", "[unit][core][opengl][concurrency]")
     {
         REQUIRE_CALL(*pMockLoader, loadTexture(MOCK_FS_PATH)).RETURN(LoadResult{ EXPECTED_TEXTURE_DATA }).TIMES(1);
 
-        context.requestResourceBlocking(
-            ResourceContext::TextureLoadRequest{ .name = ::TEXTURE_NAME, .filepath = MOCK_FS_PATH }
-        );
+        context.requestResourceBlocking(TextureLoadRequest{ .name = ::TEXTURE_NAME, .filepath = MOCK_FS_PATH });
 
         CHECK(context.totalResources() == 1);
         CHECK_NOTHROW(context.getTexture(::TEXTURE_NAME));
@@ -132,16 +128,14 @@ TEST_CASE("ResourceContextMockTest", "[unit][core][opengl][concurrency]")
     /// When the resource cache is cleared, all currently stored resources are destroyed.
     SECTION("Clear resource context")
     {
-        ALLOW_CALL(*pMockLoader, loadShader(MOCK_FS_PATH, MOCK_FS_PATH, MOCK_FS_PATH))
+        ALLOW_CALL(*pMockLoader, loadShader(MOCK_FS_PATH, MOCK_FS_PATH, std::nullopt))
             .RETURN(LoadResult{ EXPECTED_SHADER_DATA });
         ALLOW_CALL(*pMockLoader, loadTexture(MOCK_FS_PATH)).RETURN(LoadResult{ EXPECTED_TEXTURE_DATA });
 
         context.requestResourceBlocking(
-            ResourceContext::ShaderLoadRequest{ .name = ::SHADER_NAME, .vert = MOCK_FS_PATH, .frag = MOCK_FS_PATH }
+            ShaderLoadRequest{ .name = ::SHADER_NAME, .vert = MOCK_FS_PATH, .frag = MOCK_FS_PATH }
         );
-        context.requestResourceBlocking(
-            ResourceContext::TextureLoadRequest{ .name = ::TEXTURE_NAME, .filepath = MOCK_FS_PATH }
-        );
+        context.requestResourceBlocking(TextureLoadRequest{ .name = ::TEXTURE_NAME, .filepath = MOCK_FS_PATH });
 
         REQUIRE(context.totalResources() == 2);
 
@@ -172,12 +166,9 @@ TEST_CASE("ResourceContextIntegrationTest", "[.][integration][core][opengl][conc
     SECTION("Load multiple resources concurrently")
     {
         context.requestResource(
-            ResourceContext::ShaderLoadRequest{
-                .name = ::SHADER_NAME, .vert = generator.vertPath(), .frag = generator.fragPath() }
+            ShaderLoadRequest{ .name = ::SHADER_NAME, .vert = generator.vertPath(), .frag = generator.fragPath() }
         );
-        context.requestResource(
-            ResourceContext::TextureLoadRequest{ .name = ::TEXTURE_NAME, .filepath = generator.texPath() }
-        );
+        context.requestResource(TextureLoadRequest{ .name = ::TEXTURE_NAME, .filepath = generator.texPath() });
         context.waitForAllUploads();
 
         CHECK(context.totalResources() == 2);
