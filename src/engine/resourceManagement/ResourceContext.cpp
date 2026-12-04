@@ -4,6 +4,7 @@
 #include "core/Texture.hpp"
 #include "resourceManagement/IntermediateResourceData.hpp"
 #include "resourceManagement/ResourceLoader.hpp"
+#include "resourceManagement/ResourceRequest.hpp"
 #include "resourceManagement/interfaces/IResourceLoader.hpp"
 
 #include <spdlog/spdlog.h>
