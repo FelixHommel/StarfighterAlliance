@@ -7,19 +7,17 @@
 #include "core/Texture.hpp"
 #include "resourceManagement/IntermediateResourceData.hpp"
 #include "resourceManagement/ResourceCache.hpp"
+#include "resourceManagement/ResourceRequest.hpp"
 #include "resourceManagement/interfaces/IResourceLoader.hpp"
 
 #include <algorithm>
 #include <atomic>
 #include <condition_variable>
 #include <cstddef>
-#include <filesystem>
 #include <memory>
 #include <mutex>
-#include <optional>
 #include <string>
 #include <thread>
-#include <variant>
 
 namespace sfa
 {

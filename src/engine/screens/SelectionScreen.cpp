@@ -82,7 +82,7 @@ void SelectionScreen::loadSpaceshipData(ResourceContext& resources)
             continue;
 
         resources.requestResourceBlocking(
-            ResourceContext::TextureLoadRequest{
+            TextureLoadRequest{
                 .name = spaceshipName,
                 .filepath = ::getSpaceshipTexturePath(spaceshipType, spaceshipColor),
             }
