@@ -64,8 +64,10 @@ target_sources(
                 ./resourceManagement/ResourceCache.hpp
                 ./resourceManagement/ResourceContext.hpp
                 ./resourceManagement/ResourceError.hpp
+                ./resourceManagement/ResourceHandle.hpp
                 ./resourceManagement/ResourceLoader.hpp
                 ./resourceManagement/ResourceRequest.hpp
+                ./resourceManagement/ResourceTicket.hpp
                 ./resourceManagement/interfaces/IBlockingResourceRequester.hpp
                 ./resourceManagement/interfaces/IResourceRequester.hpp
                 ./screens/GameSession.hpp
