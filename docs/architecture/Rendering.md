@@ -94,7 +94,7 @@ classDiagram
 
   Renderer --|> IRenderSubmitter
   Renderer "1" *-- "1" RenderQueue
-  Renderer "1" *-- "1" RenderExecutor
+  Renderer "1" *-- "1" GenericRenderExecutor
   Renderer ..> RenderCommand : submits
 
   RenderQueue "1" *-- "n" RenderCommand : stores
