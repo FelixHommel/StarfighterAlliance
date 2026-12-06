@@ -81,6 +81,7 @@ target_sources(
                 ./utility/PreCondition.hpp
                 ./utility/concepts/ParameterPackContains.hpp
                 ./utility/concepts/ParameterPackUniqueTypes.hpp
+                ./utility/concepts/ResourceRequest.hpp
                 ./utility/concepts/VariantAlternative.hpp
                 ./utility/exceptions/Exception.hpp
                 ./utility/exceptions/ResourceUnavailableException.hpp
