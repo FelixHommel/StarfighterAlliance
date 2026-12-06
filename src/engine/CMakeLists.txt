@@ -60,6 +60,7 @@ target_sources(
                 ./rendering/pipelines/ITextPipeline.hpp
                 ./rendering/pipelines/BasicSpritePipeline.hpp
                 ./rendering/pipelines/BasicTextPipeline.hpp
+                ./resourceManagement/BlockingResourceLoader.hpp
                 ./resourceManagement/IntermediateResourceData.hpp
                 ./resourceManagement/ResourceCache.hpp
                 ./resourceManagement/ResourceContext.hpp
